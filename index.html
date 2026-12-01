@@ -1,0 +1,143 @@
+# kalkulator-anuitas-laila
+Kalkulator Anuitas: Laila, Hazwan, Pira, Andiena, Almira,Devgio
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulator Anuitas Lengkap</title>
+<style>
+:root{--bg:#eef2f6;--panel:#fff;--ink:#1d2939;--muted:#667085;--line:#d7dee8;--blue:#2457a7;--blue2:#eaf1ff;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 22px;text-align:center}h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:1500px;margin:20px auto;padding:0 16px 30px}.grid{display:grid;grid-template-columns:repeat(3,minmax(260px,1fr)) minmax(260px,1.05fr);gap:14px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 8px #1822300a;min-width:0}
+.panel h2{font-size:16px;text-align:center;margin:0 0 14px;padding:10px;background:#f3f5f8;border-radius:8px}
+select,input,button{font:inherit}select,input{width:100%;padding:10px;border:1px solid #c8d1dc;border-radius:7px;background:white;color:var(--ink);min-width:0}
+select:focus,input:focus{outline:2px solid #b8cdfa;border-color:var(--blue)}
+.selects{display:grid;gap:8px;margin-bottom:14px}.fields{display:grid;gap:9px}
+.field{display:grid;grid-template-columns:1fr 112px;gap:8px;align-items:center}.field label{font-size:13px;color:#344054}.field input{text-align:right}
+.field .unknown{border-color:var(--blue);background:var(--blue2);font-weight:700}
+.actions{display:flex;gap:8px;margin-top:14px}.actions button, .primary{border:0;border-radius:7px;padding:10px 14px;cursor:pointer;font-weight:600}.primary{background:var(--blue);color:white;flex:1}.reset{background:#edf0f4;color:#344054}
+.result{font-size:28px;font-weight:750;text-align:center;padding:18px 8px;background:#f7f9fc;border:1px solid var(--line);border-radius:9px;overflow-wrap:anywhere;margin-bottom:14px}
+.result small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.chart-wrap{height:250px;border:1px solid var(--line);border-radius:8px;padding:8px}.chart-wrap canvas{width:100%;height:100%}
+.status{font-size:13px;min-height:38px;margin-top:10px;color:var(--muted)}.status.error{color:var(--red)}
+.formula{margin-top:12px;padding:11px;background:#f7f9fc;border-radius:8px;font-size:12px;color:#475467}
+.note{font-size:12px;color:var(--muted);margin:12px 2px 0}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(260px,1fr))}}
+@media(max-width:650px){main{padding:0 10px 20px;margin:12px auto}.grid{grid-template-columns:1fr}.panel{padding:13px}.field{grid-template-columns:1fr 118px}}
+</style>
+</head>
+<body>
+<header><h1>KALKULATOR ANUITAS</h1><p>Anuitas biasa · anuitas dimuka · anuitas ditunda</p></header>
+<main>
+<div class="grid">
+<section class="panel" id="ordinary">
+<h2>ANUITAS BIASA</h2>
+<div class="selects"><select class="unknown" aria-label="Variabel yang dihitung"><option value="PV">Hitung Present Value (PV)</option><option value="FV">Hitung Future Value (FV)</option><option value="PMT">Hitung Pembayaran (PMT)</option><option value="n">Hitung Periode (n)</option><option value="i">Hitung Bunga (i)</option></select></div>
+<div class="fields"></div><div class="actions"><button class="primary">HITUNG</button><button class="reset">RESET</button></div><div class="status" aria-live="polite">Pilih variabel yang ingin dicari, lalu isi empat variabel lainnya.</div>
+<div class="formula">Pembayaran terjadi pada akhir setiap periode.</div>
+</section>
+<section class="panel" id="due">
+<h2>ANUITAS DIMUKA</h2>
+<div class="selects"><select class="unknown" aria-label="Variabel yang dihitung"><option value="PV">Hitung Present Value (PV)</option><option value="FV">Hitung Future Value (FV)</option><option value="PMT">Hitung Pembayaran (PMT)</option><option value="n">Hitung Periode (n)</option><option value="i">Hitung Bunga (i)</option></select></div>
+<div class="fields"></div><div class="actions"><button class="primary">HITUNG</button><button class="reset">RESET</button></div><div class="status" aria-live="polite">Pilih variabel yang ingin dicari, lalu isi empat variabel lainnya.</div>
+<div class="formula">Pembayaran pertama terjadi sekarang (awal periode).</div>
+</section>
+<section class="panel" id="deferred">
+<h2>ANUITAS DITUNDA</h2>
+<div class="selects"><select class="unknown" aria-label="Variabel yang dihitung"><option value="PV">Hitung Present Value (PV)</option><option value="FV">Hitung Future Value (FV)</option><option value="PMT">Hitung Pembayaran (PMT)</option><option value="n">Hitung Periode (n)</option><option value="i">Hitung Bunga (i)</option><option value="m">Hitung Penundaan (m)</option></select></div>
+<div class="fields"></div><div class="actions"><button class="primary">HITUNG</button><button class="reset">RESET</button></div><div class="status" aria-live="polite">Pilih variabel yang ingin dicari, lalu isi variabel lainnya.</div>
+<div class="formula">Penundaan m periode: pembayaran pertama terjadi pada akhir periode ke-(m+1).</div>
+</section>
+<section class="panel">
+<h2>HASIL & GRAFIK</h2>
+<div class="result" id="result">—<small>Hasil perhitungan akan tampil di sini</small></div>
+<div class="chart-wrap"><canvas id="chart"></canvas></div>
+<div class="status" id="globalStatus">Grafik arus kas akan muncul setelah perhitungan.</div>
+<div class="formula">Bunga dimasukkan dalam persen per periode (contoh: 5 untuk 5%). n dan m adalah jumlah periode. Hasil dibulatkan pada tampilan, perhitungan memakai presisi penuh.</div>
+</section>
+</div>
+<p class="note">Catatan: PV dihitung pada waktu sekarang. Untuk anuitas ditunda, FV ditampilkan pada akhir periode pembayaran terakhir (tidak termasuk akumulasi selama masa penundaan).</p>
+</main>
+<script>
+const names={PV:"Present Value (PV)",FV:"Future Value (FV)",PMT:"Pembayaran (PMT)",n:"Periode (n)",i:"Bunga (i)",m:"Penundaan (m)"};
+const defaults={PV:"0",FV:"0",PMT:"0",n:"0",i:"0",m:"0"};
+const panels=[...document.querySelectorAll(".panel[id]")];
+let last=null;
+function fmt(x){return Number(x).toLocaleString("id-ID",{maximumFractionDigits:6})}
+function annuityFactor(i,n){if(Math.abs(i)<1e-10)return n;return (1-Math.pow(1+i,-n))/i}
+function futureFactor(i,n){if(Math.abs(i)<1e-10)return n;return (Math.pow(1+i,n)-1)/i}
+function calcPV(type,p){let a=annuityFactor(p.i,p.n);return p.PMT*a*(type==="due"?1+p.i:1)/(type==="deferred"?Math.pow(1+p.i,p.m):1)}
+function calcFV(type,p){let a=futureFactor(p.i,p.n);return p.PMT*a*(type==="due"?1+p.i:1)}
+function solveRoot(fn,target,lo,hi){let f=x=>fn(x)-target,fl=f(lo),fh=f(hi);if(!Number.isFinite(fl)||!Number.isFinite(fh)||fl*fh>0)throw Error("Tidak ditemukan solusi dalam rentang pencarian. Periksa nilai input.");for(let k=0;k<180;k++){let mid=(lo+hi)/2,fm=f(mid);if(Math.abs(fm)<1e-10*Math.max(1,Math.abs(target)))return mid;if(fl*fm<=0){hi=mid;fh=fm}else{lo=mid;fl=fm}}return (lo+hi)/2}
+function solve(panel,type){
+ const unknown=panel.querySelector("select").value, vals={};
+ for(const inp of panel.querySelectorAll("input")){let k=inp.dataset.key;if(k!==unknown){let v=Number(inp.value);if(inp.value.trim()===""||!Number.isFinite(v))throw Error("Isi semua kolom dengan angka yang valid.");vals[k]=v}}
+ const required=(unknown==="m"?["PV","FV","PMT","n","i"]:unknown==="PV"||unknown==="FV"?["PMT","n","i",...(type==="deferred"?["m"]:[])]:unknown==="PMT"?["PV","n","i",...(type==="deferred"?["m"]:[])]:unknown==="n"?["PV","PMT","i",...(type==="deferred"?["m"]:[])]:["PV","PMT","n",...(type==="deferred"?["m"]:[])]);
+ for(let k of required)if(!(k in vals))throw Error("Ada variabel yang belum diisi.");
+ if(vals.n!==undefined&&vals.n<=0)throw Error("Periode harus lebih dari 0.");
+ if(vals.m!==undefined&&vals.m<0)throw Error("Penundaan tidak boleh negatif.");
+ if(vals.i!==undefined&&vals.i<=-100)throw Error("Bunga harus lebih besar dari -100%.");
+ let p={...vals,i:vals.i/100};
+ const pv=x=>calcPV(type,{...p,[unknown]:x}), fv=x=>calcFV(type,{...p,[unknown]:x});
+ let ans;
+ if(unknown==="PV")ans=calcPV(type,p);
+ else if(unknown==="FV")ans=calcFV(type,p);
+ else if(unknown==="PMT"){
+   let factor=calcPV(type,{...p,PMT:1});
+   if(Math.abs(factor)<1e-14)throw Error("Tidak dapat menghitung pembayaran dari input ini.");
+   ans=vals.PV/factor;
+ } else if(unknown==="n"){
+   let target=vals.PV, factor=type==="deferred"?Math.pow(1+p.i,p.m):1;
+   let due=type==="due"?1+p.i:1;
+   let ratio=target/(vals.PMT*due/factor);
+   if(Math.abs(p.i)<1e-10)ans=ratio;
+   else {let q=1-p.i*ratio;if(q<=0)throw Error("Tidak ada solusi periode riil positif untuk nilai tersebut.");ans=-Math.log(q)/Math.log(1+p.i)}
+   if(!Number.isFinite(ans)||ans<=0)throw Error("Periode tidak memiliki solusi positif.");
+ } else if(unknown==="m"){
+   if(type!=="deferred")throw Error("Penundaan hanya tersedia untuk anuitas ditunda.");
+   if(p.i===0)throw Error("Jika bunga 0%, PV tidak berubah oleh penundaan sehingga m tidak dapat ditentukan.");
+   let base=vals.PMT*annuityFactor(p.i,vals.n);
+   ans=Math.log(base/vals.PV)/Math.log(1+p.i);
+   if(!Number.isFinite(ans)||ans<0)throw Error("Tidak ditemukan penundaan yang valid.");
+ } else if(unknown==="i"){
+   const target=vals.PV, n=vals.n, m=vals.m||0, pmt=vals.PMT;
+   if(type==="deferred"&&m<0)throw Error("Penundaan tidak boleh negatif.");
+   let f=i=>pmt*annuityFactor(i,n)*(type==="due"?1+i:1)/(type==="deferred"?Math.pow(1+i,m):1);
+   ans=solveRoot(f,target,-0.999,10)*100;
+ }
+ if(!Number.isFinite(ans))throw Error("Hasil tidak terdefinisi. Periksa kembali input.");
+ return {unknown,ans,params:{...p,i:p.i},type};
+}
+function build(panel,type){
+ const sel=panel.querySelector("select"),wrap=panel.querySelector(".fields");
+ function render(){let unknown=sel.value,keys=type==="deferred"?["PV","FV","PMT","n","i","m"]:["PV","FV","PMT","n","i"];
+ wrap.innerHTML=keys.map(k=>`<div class="field"><label for="${panel.id}-${k}">${names[k]}${k==="i"?" (%)":""}</label><input id="${panel.id}-${k}" data-key="${k}" type="number" step="any" value="${defaults[k]}" ${k===unknown?'class="unknown" placeholder="Dicari" disabled':''}></div>`).join("");
+ }
+ sel.addEventListener("change",render);render();
+ panel.querySelector(".reset").addEventListener("click",()=>{sel.value="PV";render();panel.querySelector(".status").textContent="Formulir direset.";});
+ panel.querySelector(".primary").addEventListener("click",()=>{
+  try{let out=solve(panel,type);panel.querySelector(".status").className="status";panel.querySelector(".status").textContent=`${names[out.unknown]} = ${fmt(out.ans)}${out.unknown==="i"?"%":""}`;
+   document.getElementById("result").innerHTML=`${fmt(out.ans)}${out.unknown==="i"?"%":""}<small>${names[out.unknown]} · ${panel.querySelector("h2").textContent}</small>`;
+   document.getElementById("globalStatus").textContent="Grafik menunjukkan arus kas pembayaran per periode.";
+   drawChart(out);last=out;
+  }catch(e){panel.querySelector(".status").className="status error";panel.querySelector(".status").textContent=e.message;}
+ });
+}
+build(panels[0],"ordinary");build(panels[1],"due");build(panels[2],"deferred");
+function drawChart(out){
+ const c=document.getElementById("chart"),ctx=c.getContext("2d"),dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ const p=out.params,n=Math.max(1,Math.min(40,Math.ceil(p.n||8))),m=out.type==="deferred"?Math.round(p.m||0):0;
+ const start=out.type==="due"?0:m+1,values=Array.from({length:n},(_,j)=>({t:start+j,v:p.PMT||0}));
+ const max=Math.max(1,...values.map(x=>Math.abs(x.v))),left=38,right=10,top=12,bottom=28,plotW=w-left-right,plotH=h-top-bottom;
+ ctx.strokeStyle="#cbd5e1";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left,top+plotH);ctx.lineTo(w-right,top+plotH);ctx.stroke();
+ ctx.fillStyle="#667085";ctx.font="10px system-ui";ctx.fillText(fmt(max),3,top+7);ctx.fillText("0",18,top+plotH+3);
+ const gap=plotW/values.length,bw=Math.max(2,gap*.55);
+ values.forEach((x,j)=>{let bh=Math.abs(x.v)/max*(plotH-8),xx=left+j*gap+(gap-bw)/2;ctx.fillStyle="#3974c6";ctx.fillRect(xx,top+plotH-bh,bw,bh);ctx.fillStyle="#667085";if(values.length<=15)ctx.fillText(String(x.t),xx, h-9)});
+}
+window.addEventListener("resize",()=>{if(last)drawChart(last)});
+</script>
+</body>
+</html>
